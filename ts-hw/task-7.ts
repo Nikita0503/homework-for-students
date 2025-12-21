@@ -13,4 +13,21 @@ interface Product {
     title: string;
     price: number;
     description: string;
-}
+}   
+type ProductPreview = Pick<Product, "title" | "price">;
+
+type ProductWithoutDescription = Omit<Product, "description">;
+
+const productPreview: ProductPreview = {
+    title: "Ноутбук",
+    price: 1500
+};
+
+const productWithoutDescription: ProductWithoutDescription = {
+    id: 1,
+    title: "Ноутбук",
+    price: 1500
+};
+
+export {};  
+    

@@ -10,3 +10,15 @@ const cars = [
     { name: "Audi", price: 80000 },
     { name: "Mercedes", price: 90000 }
 ];
+
+interface Car {
+    name: string;
+    price: number;
+}
+
+const carsWithInterface: Car[] = [
+    { name: "BMW", price: 85000 },
+    { name: "Porsche", price: 130000 },
+    { name: "Audi", price: 80000 },
+    { name: "Mercedes", price: 90000 }
+];

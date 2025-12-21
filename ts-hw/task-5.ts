@@ -13,3 +13,22 @@ const person = {
         street: "Хрещатик"
     }
 };
+interface Address {
+    city: string;
+    street: string;
+}
+
+interface Person {
+    name: string;
+    age: number;
+    address: Address;
+}
+
+const personWithInterface: Person = {
+    name: "Nazarii",
+    age: 25,
+    address: {
+        city: "Київ",
+        street: "Хрещатик"
+    }
+};  
