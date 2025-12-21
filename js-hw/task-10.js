@@ -18,3 +18,8 @@ checkNumber
     .catch((error) => {
         console.log("Помилка:", error);
     }); 
+
+checkNum
+    .then(message => console.log(message)) 
+    .catch(error => console.log(error));   
+    
