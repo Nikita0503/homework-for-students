@@ -1,3 +1,5 @@
+// Виконав: Сподар Юліан, група КН-21д
+
 /*
 Отримання та відображення завдання з API:
 Редагувати App компонент, 
@@ -17,21 +19,49 @@
 - Використати fetch для запиту до API.
 */
 
-import React from 'react'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './App.css';
 
 function App() {
+  const [task, setTask] = useState(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
 
-  const [task, setTask] = React.useState(null);
-
-  React.useEffect(() => {
-
+  useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/todos/1')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Помилка при завантаженні даних');
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setTask(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
   }, []);
   
-  return (<div className='container'>
-    <h1>React Homework</h1>
-  </div>)
+  return (
+    <div className='container'>
+      <h1>React Homework</h1>
+      
+      {loading && <p>Завантаження...</p>}
+      
+      {error && <p style={{ color: 'red' }}>Помилка: {error}</p>}
+      
+      {task && (
+        <div className='task-card'>
+          <h3>Завдання #{task.id}</h3>
+          <p><strong>Назва:</strong> {task.title}</p>
+          <p><strong>Статус:</strong> {task.completed ? '✅ Виконано' : '⏳ Не виконано'}</p>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default App;
-
