@@ -5,3 +5,4 @@
 */
 
 const numbers = [1, 2, 2, 3, 4, 4];
+const sum = numbers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
