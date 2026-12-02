@@ -13,3 +13,12 @@ interface User {
     age: number;
     email: string;
 }
+
+// a) Всі поля обов'язкові
+type FullUser = Required<User>;
+
+// b) Всі поля необов'язкові
+type PartialUser = Partial<User>;
+
+const fullUser: FullUser = { name: "Іван", age: 25, email: "ivan@example.com" };
+const partialUser: PartialUser = { name: "Іван" };
