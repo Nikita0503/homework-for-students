@@ -13,3 +13,16 @@ interface User {
     age: number;
     email: string;
 }
+
+type FullUser = Required<User>;
+type PartialUser = Partial<User>;
+
+const fullUser: FullUser = {
+    name: "Олена",
+    age: 22,
+    email: "olena@example.com"
+};
+
+const partialUser: PartialUser = {
+    name: "Олена"
+};
